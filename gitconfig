@@ -1,8 +1,7 @@
 [user]
-    name = Miles Armstrong
-    email = miles@milesarmstrong.co.uk
-    signingkey = 690F02A803582757
-
+    name = Miles McMullan Armstrong
+    email = miles@duffel.com
+    signingkey = key::ecdsa-sha2-nistp384 AAAAE2VjZHNhLXNoYTItbmlzdHAzODQAAAAIbmlzdHAzODQAAABhBBz5P0ifeYn9WHU2hzUCSPUn7BMlucKioMor1FR0KAarSwtg+Wvfnibe1UJS22tNI5sLziwthANArr+VABpEkzRLKtqgEtxU8YfRV6pXFU8Yq8gwhZfzYm4owchYL6QtMw== miles@duffel.com
 [core]
     pager = cat
     editor = vim
@@ -49,7 +48,10 @@
     prompt = false
 
 [gpg]
-    program = /opt/homebrew/bin/gpg
+    format = ssh
+
+[gpg "ssh"]
+    allowedSignersFile = ~/.gitallowedsigners
 
 [commit]
     gpgsign = true

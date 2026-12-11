@@ -19,13 +19,13 @@ call vundle#begin()
 " let Vundle manage Vundle, required
 Plugin 'gmarik/Vundle.vim'
 
-Plugin 'chriskempson/base16-vim' " Colour scheme
 Plugin 'tpope/vim-surround' " Easy bracketing / quoting
 Plugin 'tpope/vim-commentary' " Easy commenting
 Plugin 'tpope/vim-fugitive' " Git functions
 Plugin 'vim-airline/vim-airline' " Status bar
 Plugin 'vim-airline/vim-airline-themes' " Status bar colours
 Plugin 'w0rp/ale' " Asynchronous linting
+Plugin 'dracula/vim', { 'name': 'dracula' }
 
 " All of your Plugins must be added before the following line
 call vundle#end()            " required
@@ -140,8 +140,6 @@ set wildmenu
 let g:netrw_banner=0        " disable annoying banner
 let g:netrw_altv=1          " open splits to the right
 let g:netrw_liststyle=3     " tree view
-let g:netrw_list_hide=netrw_gitignore#Hide()
-let g:netrw_list_hide.=',\(^\|\s\s\)\zs\.\S\+'
 
 """"""""""""""""""""""""""""""""""""""""""""""""""""""""""""""""""""""""""""""""
 " Folding
@@ -160,7 +158,7 @@ autocmd BufWinEnter * silent! :%foldopen!
 """"""""""""""""""""""""""""""""""""""""""""""""""""""""""""""""""""""""""""""""
 let base16colorspace=256
 set background=dark
-colorscheme base16-eighties
+colorscheme dracula
 
 """"""""""""""""""""""""""""""""""""""""""""""""""""""""""""""""""""""""""""""""
 " Airline
@@ -169,7 +167,7 @@ set laststatus=2
 set noshowmode
 let g:airline_powerline_fonts = 1
 let g:airline_inactive_collapse=0
-let g:airline_theme='base16_eighties'
+let g:airline_theme='dracula'
 function ALE() abort
     return exists('*ALEGetStatusLine') ? ALEGetStatusLine() : ''
 endfunction
